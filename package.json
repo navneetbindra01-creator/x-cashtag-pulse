@@ -1,0 +1,16 @@
+{
+  "name": "x-cashtag-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Search X for cashtags/symbols/names; timeline of tweets, accounts, likes & retweets overlaid on stock price",
+  "type": "module",
+  "scripts": {
+    "start-chrome": "powershell -ExecutionPolicy Bypass -File ./start-chrome.ps1",
+    "search": "node search-cashtag.js",
+    "chart": "node chart-from-json.js",
+    "weat": "node search-cashtag.js --symbol WEAT"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

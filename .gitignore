@@ -1,0 +1,10 @@
+node_modules/
+.claude/
+
+# Chrome profiles (contain live x.com session cookies/auth tokens — never commit)
+chrome-manual-profile/
+chrome-profile-*/
+
+# Scrape run artifacts
+output/
+debug/

@@ -1,0 +1,120 @@
+{
+  "symbol": "WEAT",
+  "query": "$weat since:2026-01-01 until:2026-07-21 min_faves:50",
+  "fullQuery": "$weat since:2026-01-01 until:2026-07-21 min_faves:50",
+  "source": "seed",
+  "note": "Seed from X keyword search (min_faves:50). Re-scrape via search-cashtag.js for a fuller scroll-based dump.",
+  "scrapedAt": "2026-07-21T12:00:00.000Z",
+  "posts": [
+    {
+      "statusId": "2035625332133306521",
+      "author": "valueseeker_",
+      "text": "Wheat is now trading 1 standard deviation below its long-term trend, where it uses to bottom. Given the current fertilizer shortage risk, having agricultural commodities in one's portfolio seems to be wise as a potential inflation hedge. $WEAT",
+      "createdAt": "2026-03-22T07:51:13.000Z",
+      "url": "https://x.com/valueseeker_/status/2035625332133306521",
+      "likes": 200,
+      "retweets": 35,
+      "replies": 13,
+      "views": 23106
+    },
+    {
+      "statusId": "2038268659458564192",
+      "author": "valueseeker_",
+      "text": "Wheat remains 1 standard deviation below its long-term trend. The market seems particularly complacent given the situation. This is good news for investors who have time to position their portfolios accordingly if they wish to. $WEAT",
+      "createdAt": "2026-03-29T14:54:52.000Z",
+      "url": "https://x.com/valueseeker_/status/2038268659458564192",
+      "likes": 341,
+      "retweets": 47,
+      "replies": 14,
+      "views": 58651
+    },
+    {
+      "statusId": "2039415612749791717",
+      "author": "fordwealth",
+      "text": "$WEAT People need to Eat.",
+      "createdAt": "2026-04-01T18:52:27.000Z",
+      "url": "https://x.com/fordwealth/status/2039415612749791717",
+      "likes": 175,
+      "retweets": 15,
+      "replies": 2,
+      "views": 19381
+    },
+    {
+      "statusId": "2045668703271034894",
+      "author": "trendspider",
+      "text": "First they came for eggs...  $WEAT",
+      "createdAt": "2026-04-19T01:00:00.000Z",
+      "url": "https://x.com/trendspider/status/2045668703271034894",
+      "likes": 505,
+      "retweets": 62,
+      "replies": 20,
+      "views": 54246
+    },
+    {
+      "statusId": "2049130972617080957",
+      "author": "ross__hendricks",
+      "text": "Did you buy enough $weat into the greatest fertilizer supply disruption of all time, anon?",
+      "createdAt": "2026-04-28T14:17:49.000Z",
+      "url": "https://x.com/ross__hendricks/status/2049130972617080957",
+      "likes": 99,
+      "retweets": 13,
+      "replies": 24,
+      "views": 9757
+    },
+    {
+      "statusId": "2049277704994762953",
+      "author": "marketplunger1",
+      "text": "Wheat and corn are moving and have some of the best long-term charts in the commodity space. Look at $WEAT. Hence why I've been adding to my wheat and corn futures over the past two weeks.",
+      "createdAt": "2026-04-29T00:00:53.000Z",
+      "url": "https://x.com/marketplunger1/status/2049277704994762953",
+      "likes": 421,
+      "retweets": 65,
+      "replies": 18,
+      "views": 60834
+    },
+    {
+      "statusId": "2049282405479874633",
+      "author": "namzes_g",
+      "text": "#Wheat breaking out on weekly. 2022 overlay is in yellow. Cycles are up, fundamentals supportive. No fertilizers -> lower crop yields -> higher agris prices $ZW_F $WEAT",
+      "createdAt": "2026-04-29T00:19:33.000Z",
+      "url": "https://x.com/namzes_g/status/2049282405479874633",
+      "likes": 99,
+      "retweets": 5,
+      "replies": 3,
+      "views": 14170
+    },
+    {
+      "statusId": "2054406631996141611",
+      "author": "ross__hendricks",
+      "text": "$weat setting up for the mother of all commodities rallies … still early",
+      "createdAt": "2026-05-13T03:41:24.000Z",
+      "url": "https://x.com/ross__hendricks/status/2054406631996141611",
+      "likes": 137,
+      "retweets": 8,
+      "replies": 8,
+      "views": 23290
+    },
+    {
+      "statusId": "2065066836799193219",
+      "author": "chickengenius",
+      "text": "All in $SATS Entire challenge portfolio. Sold $WEAT Portfolio attached",
+      "createdAt": "2026-06-11T13:41:15.000Z",
+      "url": "https://x.com/chickengenius/status/2065066836799193219",
+      "likes": 408,
+      "retweets": 15,
+      "replies": 69,
+      "views": 128604
+    },
+    {
+      "statusId": "2077710411688775702",
+      "author": "foy_efg",
+      "text": "$WEAT buğday fonu bu tarihten bu yana “dolar bazında” %21 değer kazandı✅ 2026 yıl başı itibari ile: #us500 %9 #nasdaq %14 #dowjones %7",
+      "createdAt": "2026-07-16T11:02:18.000Z",
+      "url": "https://x.com/foy_efg/status/2077710411688775702",
+      "likes": 52,
+      "retweets": 0,
+      "replies": 0,
+      "views": 7569
+    }
+  ]
+}

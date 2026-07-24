@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { writeHtmlReport } from "../lib/chart.js";
 
-test("writeHtmlReport marks the date of a view-count outlier tweet with a brown asterisk", () => {
+function buildOutlierReport() {
   const baseline = Array.from({ length: 20 }, (_, i) => ({
     statusId: `base-${i}`,
     author: `user${i}`,
@@ -30,7 +30,7 @@ test("writeHtmlReport marks the date of a view-count outlier tweet with a brown 
   };
   const posts = [...baseline, outlier];
 
-  const report = {
+  return {
     symbol: "TEST",
     query: "$test",
     fullQuery: "$test since:2026-01-01",
@@ -60,15 +60,37 @@ test("writeHtmlReport marks the date of a view-count outlier tweet with a brown 
     ],
     posts,
   };
+}
 
-  const outPath = join(tmpdir(), `chart-outlier-test-${Date.now()}.html`);
+function renderReport(report) {
+  const outPath = join(tmpdir(), `chart-outlier-test-${Date.now()}-${Math.random()}.html`);
   writeHtmlReport(report, outPath);
   const html = readFileSync(outPath, "utf8");
   unlinkSync(outPath);
+  return html;
+}
+
+test("writeHtmlReport marks the date of a view-count outlier tweet with a brown asterisk", () => {
+  const html = renderReport(buildOutlierReport());
 
   assert.match(html, /View outlier/);
   assert.match(html, /'brown'/);
   assert.match(html, /pointStyle:\s*'star'/);
   // outlierMarkers should carry the outlier date's price (62000) and null for the non-outlier date
   assert.match(html, /const outlierMarkers = \[null,62000\]/);
+});
+
+test("writeHtmlReport bolds and colors the outlier tweet's row orange in the Tweets table", () => {
+  const html = renderReport(buildOutlierReport());
+
+  // Exactly one row (the outlier tweet) should carry the highlight class.
+  const matches = html.match(/class="view-outlier-row"/g) || [];
+  assert.equal(matches.length, 1);
+
+  // That row belongs to the outlier tweet's date, not a baseline tweet.
+  assert.match(html, /<tr class="view-outlier-row">\s*<td>2026-02-05<\/td>/);
+
+  // The styling itself: bold + orange, scoped to the Tweets table rows.
+  assert.match(html, /\.view-outlier-row[^{]*\{[^}]*color:\s*orange[^}]*\}/);
+  assert.match(html, /\.view-outlier-row[^{]*\{[^}]*font-weight:\s*(bold|700)[^}]*\}/);
 });

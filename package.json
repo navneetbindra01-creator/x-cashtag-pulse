@@ -8,7 +8,8 @@
     "start-chrome": "powershell -ExecutionPolicy Bypass -File ./start-chrome.ps1",
     "search": "node search-cashtag.js",
     "chart": "node chart-from-json.js",
-    "weat": "node search-cashtag.js --symbol WEAT"
+    "weat": "node search-cashtag.js --symbol WEAT",
+    "test": "node --test"
   },
   "dependencies": {
     "playwright": "^1.49.0"

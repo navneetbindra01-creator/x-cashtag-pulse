@@ -49,6 +49,20 @@ node chart-from-json.js output\BTC_2026-07-22T….json
 **Daily timeline:** tweet count, distinct accounts, total likes, total reposts  
 **Chart:** stock close vs tweet/account volume vs engagement
 
+### Example: $BTC — Feb 5, 2026 volatility spike
+
+Run: `node search-cashtag.js --symbol BTC --query '$btc since:2026-01-01 until:2026-07-21 min_faves:2000'`
+
+**Price vs tweet volume vs engagement:**
+
+![BTC price, tweet volume, and engagement — spike on 2026-02-05](docs/btc-main-chart.png)
+
+**Daily likes + reposts vs price:**
+
+![BTC daily engagement vs price — spike on 2026-02-05](docs/btc-engagement-chart.png)
+
+On **2026-02-05**, BTC dropped sharply intraday (open ~$73.0k → low ~$62.4k) while cashtag activity spiked to **26 tweets** and **127,879** likes+reposts for the day — both the peak tweet-volume day and peak engagement day in this run, roughly 3–5x the surrounding baseline. The tweet/engagement spike lines up directly with the price break shown above.
+
 ## Query tips (X advanced search)
 
 ```

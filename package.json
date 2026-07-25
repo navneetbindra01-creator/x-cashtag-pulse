@@ -9,6 +9,7 @@
     "search": "node search-cashtag.js",
     "chart": "node chart-from-json.js",
     "weat": "node search-cashtag.js --symbol WEAT",
+    "scrape-account": "node scrape-account.js",
     "test": "node --test"
   },
   "dependencies": {

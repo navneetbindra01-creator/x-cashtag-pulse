@@ -99,12 +99,12 @@ test("writeHtmlReport includes OCR'd image text in the Tweets table's Text colum
   const report = buildOutlierReport();
   report.posts = report.posts.map((p) =>
     p.statusId === "outlier-1"
-      ? { ...p, imageUrls: ["https://pbs.twimg.com/media/example.jpg"], imageText: "BUY THE DIP" }
+      ? { ...p, imageUrls: ["https://pbs.twimg.com/media/example.jpg"], imageText: "Image 1: BUY THE DIP" }
       : p
   );
 
   const html = renderReport(report);
 
   assert.match(html, /huge tweet/);
-  assert.match(html, /\[Image text: BUY THE DIP\]/);
+  assert.match(html, /\[Images: Image 1: BUY THE DIP\]/);
 });

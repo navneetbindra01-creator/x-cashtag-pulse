@@ -26,6 +26,7 @@ import {
 import { scrapeProfileFeed } from "./lib/scrape-profile.js";
 import { buildTimeline } from "./lib/timeline.js";
 import { writeHtmlReport } from "./lib/chart.js";
+import { extractImageText, terminateOcr } from "./lib/ocr.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -104,17 +105,23 @@ x-cashtag-pulse — scrape an account's own feed (posts + replies)
       process.exit(2);
     }
 
-    const { posts, handle, partial, reachedCutoff } = await scrapeProfileFeed(
+    const { posts: scraped, handle, partial, reachedCutoff } = await scrapeProfileFeed(
       page,
       args.account,
       { untilDate: args.untilDate, includeReplies: args.includeReplies }
     );
 
-    if (posts.length === 0) {
+    if (scraped.length === 0) {
       console.warn("Zero posts collected. Check the account or login.");
     } else if (partial) {
-      console.warn(`Partial scrape saved (${posts.length} posts).`);
+      console.warn(`Partial scrape saved (${scraped.length} posts).`);
     }
+
+    const withImages = scraped.filter((p) => p.imageUrls?.length).length;
+    if (withImages > 0) {
+      console.log(`Running OCR on ${withImages} tweet(s) with images...`);
+    }
+    const posts = await extractImageText(scraped);
     console.log(
       reachedCutoff
         ? `Reached cutoff date ${args.untilDate}.`
@@ -156,6 +163,7 @@ x-cashtag-pulse — scrape an account's own feed (posts + replies)
     console.log("Saved JSON:", jsonPath);
     console.log("Saved HTML:", htmlPath);
   } finally {
+    await terminateOcr().catch(() => {});
     try {
       if (typeof browser.disconnect === "function") browser.disconnect();
       else await browser.close().catch(() => {});

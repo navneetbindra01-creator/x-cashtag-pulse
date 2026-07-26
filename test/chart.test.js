@@ -94,3 +94,17 @@ test("writeHtmlReport bolds and colors the outlier tweet's row orange in the Twe
   assert.match(html, /\.view-outlier-row[^{]*\{[^}]*color:\s*orange[^}]*\}/);
   assert.match(html, /\.view-outlier-row[^{]*\{[^}]*font-weight:\s*(bold|700)[^}]*\}/);
 });
+
+test("writeHtmlReport includes OCR'd image text in the Tweets table's Text column", () => {
+  const report = buildOutlierReport();
+  report.posts = report.posts.map((p) =>
+    p.statusId === "outlier-1"
+      ? { ...p, imageUrls: ["https://pbs.twimg.com/media/example.jpg"], imageText: "BUY THE DIP" }
+      : p
+  );
+
+  const html = renderReport(report);
+
+  assert.match(html, /huge tweet/);
+  assert.match(html, /\[Image text: BUY THE DIP\]/);
+});

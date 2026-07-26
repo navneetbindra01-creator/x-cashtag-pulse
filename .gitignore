@@ -8,3 +8,6 @@ chrome-profile-*/
 # Scrape run artifacts
 output/
 debug/
+
+# tesseract.js OCR language data (downloaded on first run)
+*.traineddata

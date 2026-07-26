@@ -33,6 +33,7 @@ import {
   withMinFaves,
   estimateMinFaves,
 } from "./lib/auto-faves.js";
+import { extractImageText, terminateOcr } from "./lib/ocr.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -245,13 +246,19 @@ x-cashtag-pulse — cashtag / string search with engagement vs stock price
       console.log("Main search query:", query);
     }
 
-    const { posts, fullQuery, partial } = await scrapeSearch(page, query);
+    const { posts: scraped, fullQuery, partial } = await scrapeSearch(page, query);
 
-    if (posts.length === 0) {
+    if (scraped.length === 0) {
       console.warn("Zero posts collected. Check query or login.");
     } else if (partial) {
-      console.warn(`Partial scrape saved (${posts.length} posts).`);
+      console.warn(`Partial scrape saved (${scraped.length} posts).`);
     }
+
+    const withImages = scraped.filter((p) => p.imageUrls?.length).length;
+    if (withImages > 0) {
+      console.log(`Running OCR on ${withImages} tweet(s) with images...`);
+    }
+    const posts = await extractImageText(scraped);
 
     await buildReport({
       symbol: args.symbol,
@@ -262,6 +269,7 @@ x-cashtag-pulse — cashtag / string search with engagement vs stock price
       autoFaves: autoFavesMeta,
     });
   } finally {
+    await terminateOcr().catch(() => {});
     // Disconnect Playwright only — do not kill the user's Chrome
     try {
       // Prefer disconnect semantics when available

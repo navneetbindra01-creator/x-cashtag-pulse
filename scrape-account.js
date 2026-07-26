@@ -117,6 +117,19 @@ x-cashtag-pulse — scrape an account's own feed (posts + replies)
       console.warn(`Partial scrape saved (${scraped.length} posts).`);
     }
 
+    const outDir = join(__dirname, "output");
+    mkdirSync(outDir, { recursive: true });
+    const base = `${handle}_${stamp()}`;
+    const jsonPath = join(outDir, `${base}.json`);
+    const htmlPath = join(outDir, `${base}.html`);
+    const rawCheckpointPath = join(outDir, `${base}.raw.json`);
+
+    // Checkpoint the scrape before OCR runs — OCR processes untrusted,
+    // externally-fetched images one by one over a long loop, so a crash
+    // there (corrupt/degenerate image, network hiccup, etc.) must not lose
+    // the scroll/scrape work that already completed.
+    writeFileSync(rawCheckpointPath, JSON.stringify(scraped, null, 2), "utf8");
+
     const withImages = scraped.filter((p) => p.imageUrls?.length).length;
     if (withImages > 0) {
       console.log(`Running OCR on ${withImages} tweet(s) with images...`);
@@ -150,12 +163,6 @@ x-cashtag-pulse — scrape an account's own feed (posts + replies)
       prices: [],
       posts,
     };
-
-    const outDir = join(__dirname, "output");
-    mkdirSync(outDir, { recursive: true });
-    const base = `${handle}_${stamp()}`;
-    const jsonPath = join(outDir, `${base}.json`);
-    const htmlPath = join(outDir, `${base}.html`);
 
     writeFileSync(jsonPath, JSON.stringify(report, null, 2), "utf8");
     writeHtmlReport(report, htmlPath);

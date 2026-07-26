@@ -254,6 +254,14 @@ x-cashtag-pulse — cashtag / string search with engagement vs stock price
       console.warn(`Partial scrape saved (${scraped.length} posts).`);
     }
 
+    // Checkpoint the scrape before OCR runs — OCR processes untrusted,
+    // externally-fetched images one by one over a long loop, so a crash
+    // there must not lose the scrape work that already completed.
+    const outDir = join(__dirname, "output");
+    mkdirSync(outDir, { recursive: true });
+    const rawCheckpointPath = join(outDir, `${args.symbol.toUpperCase()}_${stamp()}.raw.json`);
+    writeFileSync(rawCheckpointPath, JSON.stringify(scraped, null, 2), "utf8");
+
     const withImages = scraped.filter((p) => p.imageUrls?.length).length;
     if (withImages > 0) {
       console.log(`Running OCR on ${withImages} tweet(s) with images...`);
